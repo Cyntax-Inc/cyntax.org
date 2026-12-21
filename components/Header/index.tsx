@@ -29,9 +29,9 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed left-0 top-0 z-99999 w-full py-7 ${
+      className={`fixed left-0 top-0 z-99999 w-full py-3 ${
         stickyMenu
-          ? "bg-white !py-4 shadow transition duration-100 dark:bg-black"
+          ? "bg-white shadow transition duration-100 dark:bg-black"
           : ""
       }`}
     >
@@ -43,14 +43,14 @@ const Header = () => {
               alt="Cyntax Inc."
               width={200}
               height={40}
-              className="hidden h-auto w-[160px] sm:w-[180px] xl:w-[200px] dark:block"
+              className="hidden h-auto w-[120px] sm:w-[140px] xl:w-[160px] dark:block"
             />
             <Image
               src="/images/logo/cyntax-wordmark-on-light.svg"
               alt="Cyntax Inc."
               width={200}
               height={40}
-              className="block h-auto w-[160px] sm:w-[180px] xl:w-[200px] dark:hidden"
+              className="block h-auto w-[120px] sm:w-[140px] xl:w-[160px] dark:hidden"
             />
           </Link>
 
@@ -98,12 +98,12 @@ const Header = () => {
 
         {/* Nav Menu Start */}
         <div
-          className={`invisible h-0 w-full items-center justify-between xl:visible xl:flex xl:h-auto xl:w-auto xl:min-w-0 xl:flex-1 ${
+          className={`invisible -mx-4 h-0 w-auto items-center justify-between md:-mx-8 xl:visible xl:mx-0 xl:flex xl:h-auto xl:w-auto xl:min-w-0 xl:flex-1 ${
             navigationOpen &&
-            "navbar !visible mt-4 h-auto max-h-[400px] rounded-md bg-white p-7.5 shadow-solid-5 dark:bg-blacksection xl:h-auto xl:p-0 xl:shadow-none xl:dark:bg-transparent"
+            "navbar !visible mt-4 h-auto max-h-[400px] bg-white p-7.5 shadow-solid-5 dark:bg-blacksection xl:h-auto xl:p-0 xl:shadow-none xl:dark:bg-transparent"
           }`}
         >
-          <nav>
+          <nav className="xl:flex xl:flex-1 xl:justify-center">
             <ul className="flex flex-col gap-5 xl:flex-row xl:items-center xl:gap-10">
               {menuData.map((menuItem, key) => (
                 <li key={key} className={menuItem.submenu && "group relative"}>
