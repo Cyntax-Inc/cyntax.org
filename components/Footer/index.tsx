@@ -26,22 +26,22 @@ const Footer = () => {
                 whileInView="visible"
                 transition={{ duration: 1, delay: 0.5 }}
                 viewport={{ once: true }}
-                className="animate_top w-1/2 lg:w-1/4"
+                className="animate_top w-full lg:w-1/4"
               >
-                <a href="index.html" className="relative">
+                <a href="/" className="inline-block max-w-full">
                   <Image
-                    width={50}
-                    height={50}
-                    src="/images/logo/cyntax-inc-logo.png"
-                    alt="Logo"
-                    className="dark:hidden"
+                    width={160}
+                    height={32}
+                    src="/images/logo/cyntax-wordmark-on-light.svg"
+                    alt="Cyntax Inc."
+                    className="block h-auto w-[140px] max-w-full sm:w-[160px] dark:hidden"
                   />
                   <Image
-                    width={50}
-                    height={50}
-                    src="/images/logo/cyntax-inc-logo.png"
-                    alt="Logo"
-                    className="hidden dark:block"
+                    width={160}
+                    height={32}
+                    src="/images/logo/cyntax-wordmark-on-dark.svg"
+                    alt="Cyntax Inc."
+                    className="hidden h-auto w-[140px] max-w-full sm:w-[160px] dark:block"
                   />
                 </a>
 
@@ -145,7 +145,7 @@ const Footer = () => {
 
                   <li>
                       <a
-                        href="/status"
+                        href="/"
                         className="mb-3 inline-block hover:text-primary"
                       >
                         Status
