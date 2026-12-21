@@ -33,12 +33,14 @@ const About = () => {
                 alt="About"
                 className="dark:hidden"
                 fill
+                sizes="(min-width: 1235px) 618px, 50vw"
               />
               <Image
                 src="/images/about/about-dark-01.png"
                 alt="About"
                 className="hidden dark:block"
                 fill
+                sizes="(min-width: 1235px) 618px, 50vw"
               />
             </motion.div>
             <motion.div
@@ -66,13 +68,14 @@ const About = () => {
                 Optimize your Stack
               </span>
               <h2 className="relative mb-6 text-3xl font-bold text-black dark:text-white xl:text-hero">
-                A Comprehensive   {" "}
+                A Comprehensive {" "}
                 <span className="relative inline-block before:absolute before:bottom-2.5 before:left-0 before:-z-1 before:h-3 before:w-full before:bg-titlebg dark:before:bg-titlebgdark">
-                SaaS Solution Stack {" "}
+                  SaaS Solution Stack {" "}
                 </span>
               </h2>
               <p>
-                Implement an integrated software suite that optimizes processes and automates workflows for unparalleled efficiency.
+                Implement an integrated software suite that optimizes processes
+                and automates workflows for unparalleled efficiency.
               </p>
 
               <div className="mt-7.5 flex items-center gap-5">
@@ -139,7 +142,11 @@ const About = () => {
                 </span>
               </h2>
               <p>
-              Our solutions offer seamless plug-and-play integrations for databases and processing, effortlessly syncing with virtual cloud solutions. Streamline your workflow with our intuitive system, allowing you to focus on innovation rather than integration complexities. 
+                Our solutions offer seamless plug-and-play integrations for
+                databases and processing, effortlessly syncing with virtual
+                cloud solutions. Streamline your workflow with our intuitive
+                system, allowing you to focus on innovation rather than
+                integration complexities.
               </p>
               <div>
                 <a
@@ -183,12 +190,14 @@ const About = () => {
                 alt="About"
                 className="dark:hidden"
                 fill
+                sizes="(min-width: 1235px) 618px, 50vw"
               />
               <Image
                 src="./images/about/about-dark-02.svg"
                 alt="About"
                 className="hidden dark:block"
                 fill
+                sizes="(min-width: 1235px) 618px, 50vw"
               />
             </motion.div>
           </div>
