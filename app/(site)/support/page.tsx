@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+export const metadata = pageMeta("/support");
 import Support from "@/components/Support";
-
-export const metadata: Metadata = {
-  title: "Support | Cyntax Inc.",
-  description:
-    "Get help with your Cyntax services, access Cyntax Cloud, or contact our support team.",
-};
 
 export default function SupportPage() {
   return (

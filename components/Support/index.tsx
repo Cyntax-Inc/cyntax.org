@@ -1,12 +1,12 @@
 "use client";
+import Inquiry from "../Inquiry";
 
 import Link from "next/link";
 
 const inputClass =
   "w-full min-w-0 rounded-lg border border-stroke bg-transparent px-4 py-3 text-base text-black placeholder:text-waterloo focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-strokedark dark:text-white dark:placeholder:text-manatee dark:focus:border-primary";
 
-const labelClass =
-  "mb-2 block text-sm font-medium text-black dark:text-white";
+const labelClass = "mb-2 block text-sm font-medium text-black dark:text-white";
 
 export default function Support() {
   return (
@@ -21,14 +21,14 @@ export default function Support() {
             id="ticket-heading"
             className="text-2xl font-semibold text-black dark:text-white sm:text-3xl"
           >
-            Support ticket
+            Support request
           </h2>
           <p className="mb-6 mt-2 text-base">
-            Tell us what you need help with, including any relevant details
-            and troubleshooting steps.
+            Tell us what you need help with, including any relevant details and
+            troubleshooting steps.
           </p>
 
-          <form onSubmit={(event) => event.preventDefault()}>
+          <Inquiry kind="support">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="min-w-0">
                 <label htmlFor="support-name" className={labelClass}>
@@ -117,7 +117,10 @@ export default function Support() {
               />
               <span>
                 I agree to the{" "}
-                <Link href="/policy/privacy" className="font-medium underline hover:text-primary">
+                <Link
+                  href="/policy/privacy"
+                  className="font-medium underline hover:text-primary"
+                >
                   Privacy Policy
                 </Link>{" "}
                 and consent to being contacted about this request.
@@ -125,23 +128,28 @@ export default function Support() {
             </label>
 
             <div className="mt-6">
-              <p id="support-submission-status" className="mb-4 text-sm leading-relaxed">
-                Online ticket submission is currently unavailable. Please{" "}
-                <a href="mailto:support@cyntax.org" className="font-medium underline hover:text-primary">
+              <p
+                id="support-submission-status"
+                className="mb-4 text-sm leading-relaxed"
+              >
+                This form emails Cyntax. You can also{" "}
+                <a
+                  href="mailto:support@cyntax.org"
+                  className="font-medium underline hover:text-primary"
+                >
                   email our support team
                 </a>{" "}
                 or sign in to Cyntax Cloud.
               </p>
               <button
                 type="submit"
-                disabled
                 aria-describedby="support-submission-status"
-                className="inline-flex min-h-[48px] w-full cursor-not-allowed items-center justify-center rounded-full bg-brand-gradient px-7.5 py-3 font-medium text-brandink opacity-60 sm:w-auto"
+                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-full bg-brand-gradient px-7.5 py-3 font-medium text-brandink disabled:opacity-60 sm:w-auto"
               >
-                Submit support ticket
+                Send support request
               </button>
             </div>
-          </form>
+          </Inquiry>
         </div>
 
         <aside className="min-w-0 self-start rounded-2xl border border-stroke bg-white p-5 dark:border-strokedark dark:bg-blacksection sm:p-6 md:p-7.5">
@@ -152,7 +160,10 @@ export default function Support() {
           <div className="mt-6 space-y-6">
             <div>
               <h3 className={labelClass}>Email</h3>
-              <a href="mailto:support@cyntax.org" className="break-words hover:text-primary">
+              <a
+                href="mailto:support@cyntax.org"
+                className="break-words hover:text-primary"
+              >
                 support@cyntax.org
               </a>
             </div>
@@ -178,7 +189,10 @@ export default function Support() {
               <p className="mb-3 text-sm leading-relaxed">
                 Access your account and manage your Cyntax Cloud services.
               </p>
-              <a href="https://cyntax.cloud" className="font-medium text-primary underline dark:text-brandice">
+              <a
+                href="https://cyntax.cloud"
+                className="font-medium text-primary underline dark:text-brandice"
+              >
                 Visit Cyntax Cloud
               </a>
             </div>

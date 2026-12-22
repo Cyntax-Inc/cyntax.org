@@ -1,14 +1,8 @@
 "use client";
+import Inquiry from "../Inquiry";
 import Image from "next/image";
-import { useState } from "react";
 
 const Hero = () => {
-  const [email, setEmail] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-  };
-
   return (
     <>
       <section className="overflow-hidden pb-20 pt-35 md:pt-40 xl:pb-25 xl:pt-46">
@@ -38,12 +32,14 @@ const Hero = () => {
               </p>
 
               <div className="mt-10">
-                <form onSubmit={handleSubmit}>
+                <Inquiry kind="start">
                   <div className="flex flex-wrap gap-3 sm:gap-5">
                     <input
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      type="text"
+                      required
+                      name="email"
+                      aria-label="Work email"
+                      maxLength={254}
+                      type="email"
                       placeholder="Enter your email address"
                       className="w-full min-w-0 rounded-full border border-stroke pl-6 pr-6 py-2.5 text-base shadow-solid-2 focus:border-primary focus:outline-none dark:border-strokedark dark:bg-black dark:shadow-none dark:focus:border-primary sm:w-auto"
                     />
@@ -54,7 +50,7 @@ const Hero = () => {
                       Get Started
                     </button>
                   </div>
-                </form>
+                </Inquiry>
 
                 <p className="mt-5 text-black dark:text-white">
                   Bitcoin and Crypto Accepted.
@@ -66,21 +62,21 @@ const Hero = () => {
               <div className="relative 2xl:-mr-7.5">
                 <Image
                   src="/images/shape/shape-01.png"
-                  alt="shape"
+                  alt=""
                   width={46}
                   height={246}
                   className="absolute -left-11.5 top-0"
                 />
                 <Image
                   src="/images/shape/shape-02.svg"
-                  alt="shape"
+                  alt=""
                   width={36.9}
                   height={36.7}
                   className="absolute bottom-0 right-0 z-10"
                 />
                 <Image
                   src="/images/shape/shape-03.svg"
-                  alt="shape"
+                  alt=""
                   width={21.64}
                   height={21.66}
                   className="absolute -right-6.5 bottom-0 z-1"
@@ -92,7 +88,7 @@ const Hero = () => {
                   <Image
                     className="shadow-solid-l dark:hidden"
                     src="/images/hero/hero-light.svg"
-                    alt="Hero"
+                    alt=""
                     fill
                     sizes="(min-width: 1390px) 695px, 50vw"
                     fetchPriority="high"
@@ -100,7 +96,7 @@ const Hero = () => {
                   <Image
                     className="hidden shadow-solid-l dark:block"
                     src="/images/hero/hero-dark.svg"
-                    alt="Hero"
+                    alt=""
                     fill
                     sizes="(min-width: 1390px) 695px, 50vw"
                     fetchPriority="high"

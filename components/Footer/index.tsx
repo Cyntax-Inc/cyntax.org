@@ -1,4 +1,5 @@
 "use client";
+import Inquiry from "../Inquiry";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -46,7 +47,7 @@ const Footer = () => {
                 </a>
 
                 <p className="mb-10 mt-5">
-                Cyntax Inc. Unleashing Innovation: Revolutionizing Development 
+                  Cyntax Inc. Unleashing Innovation: Revolutionizing Development
                 </p>
 
                 <p className="mb-1.5 text-sectiontitle uppercase tracking-[5px]">
@@ -86,7 +87,7 @@ const Footer = () => {
                   <ul>
                     <li>
                       <a
-                        href="https://cyntax.org"
+                        href="/"
                         className="mb-3 inline-block hover:text-primary"
                       >
                         Home
@@ -142,10 +143,9 @@ const Footer = () => {
                   </h4>
 
                   <ul>
-
-                  <li>
+                    <li>
                       <a
-                        href="/"
+                        href="/status"
                         className="mb-3 inline-block hover:text-primary"
                       >
                         Status
@@ -169,7 +169,7 @@ const Footer = () => {
                     </li>
                     <li>
                       <a
-                        href="/support"
+                        href="/contact"
                         className="mb-3 inline-block hover:text-primary"
                       >
                         Contact Us
@@ -200,13 +200,17 @@ const Footer = () => {
                     News
                   </h4>
                   <p className="mb-4 w-[90%]">
-                    Company Updates
+                    Request company updates by email.
                   </p>
 
-                  <form action="#">
+                  <Inquiry kind="newsletter">
                     <div className="relative">
                       <input
-                        type="text"
+                        type="email"
+                        aria-label="Email for company updates"
+                        name="email"
+                        required
+                        maxLength={254}
                         placeholder="Email address"
                         className="w-full rounded-full border border-stroke px-6 py-3 shadow-solid-11 focus:border-primary focus:outline-none dark:border-strokedark dark:bg-black dark:shadow-none dark:focus:border-primary"
                       />
@@ -237,7 +241,7 @@ const Footer = () => {
                         </svg>
                       </button>
                     </div>
-                  </form>
+                  </Inquiry>
                 </motion.div>
               </div>
             </div>
@@ -266,12 +270,15 @@ const Footer = () => {
             >
               <ul className="flex items-center gap-8">
                 <li>
-                  <a href="/policy" className="hover:text-primary">
+                  <a href="/policy/privacy" className="hover:text-primary">
                     Privacy Policy
                   </a>
                 </li>
                 <li>
-                  <a href="/policy" className="hover:text-primary">
+                  <a
+                    href="/policy/termsofservice"
+                    className="hover:text-primary"
+                  >
                     Terms of Service
                   </a>
                 </li>
@@ -297,7 +304,8 @@ const Footer = () => {
               className="animate_top"
             >
               <p>
-                &copy; {new Date().getFullYear()} Cyntax Inc. All rights reserved
+                &copy; {new Date().getFullYear()} Cyntax Inc. All rights
+                reserved
               </p>
             </motion.div>
 
@@ -321,7 +329,10 @@ const Footer = () => {
             >
               <ul className="flex items-center gap-5">
                 <li>
-                  <a href="https://www.linkedin.com/company/cyntaxdevelopers" aria-label="social icon">
+                  <a
+                    href="https://www.linkedin.com/company/cyntaxdevelopers"
+                    aria-label="Cyntax on LinkedIn"
+                  >
                     <svg
                       className="fill-[#D1D8E0] transition-all duration-300 hover:fill-primary"
                       width="24"
@@ -345,7 +356,10 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="https://github.com/cyntax-inc" aria-label="social icon">
+                  <a
+                    href="https://github.com/cyntax-inc"
+                    aria-label="Cyntax on GitHub"
+                  >
                     <svg
                       className="fill-[#D1D8E0] transition-all duration-300 hover:fill-primary"
                       width="24"
@@ -369,7 +383,10 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="https://twitter.com/CyntaxDev" aria-label="social icon">
+                  <a
+                    href="https://twitter.com/CyntaxDev"
+                    aria-label="Cyntax on X"
+                  >
                     <svg
                       className="fill-[#D1D8E0] transition-all duration-300 hover:fill-primary"
                       width="24"
