@@ -29,9 +29,13 @@ module.exports = {
         black: "#181C31",
         blackho: "#2C3149",
         blacksection: "#1C2136",
-        primary: "rgb(56,182,241)",
-        primaryho: "#0063EC",
-        meta: "rgb(56,182,241)",
+        primary: "#626AC4",
+        primaryho: "#535DB5",
+        meta: "#626AC4",
+        brandink: "#FFFFFF",
+        brandlavender: "#BD9BFF",
+        brandblue: "#8ABAFF",
+        brandice: "#9EDCF8",
         waterloo: "#757693",
         manatee: "#999AA1",
         alabaster: "#FBFBFB",
@@ -51,6 +55,10 @@ module.exports = {
         sectiontitle3: ["44px", "55px"],
         sectiontitle2: ["40px", "52px"],
         sectiontitle4: ["34px", "48px"],
+      },
+      backgroundImage: {
+        "brand-gradient":
+          "linear-gradient(110deg, #9674EA 0%, #709EF1 50%, #64BFE7 100%)",
       },
       spacing: {
         4.5: "1.125rem",

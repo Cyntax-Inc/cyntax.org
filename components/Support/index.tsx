@@ -1,213 +1,204 @@
 "use client";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import React from "react";
+import Inquiry from "../Inquiry";
 
-const Support = () => {
-  /**
-   * Source: https://www.joshwcomeau.com/react/the-perils-of-rehydration/
-   * Reason: To fix rehydration error
-   */
-  const [hasMounted, setHasMounted] = React.useState(false);
-  React.useEffect(() => {
-    setHasMounted(true);
-  }, []);
-  if (!hasMounted) {
-    return null;
-  }
+import Link from "next/link";
 
+const inputClass =
+  "w-full min-w-0 rounded-lg border border-stroke bg-transparent px-4 py-3 text-base text-black placeholder:text-waterloo focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-strokedark dark:text-white dark:placeholder:text-manatee dark:focus:border-primary";
+
+const labelClass = "mb-2 block text-sm font-medium text-black dark:text-white";
+
+export default function Support() {
   return (
-    <>
-      {/* <!-- ===== Contact Start ===== --> */}
-      <section id="support" className="px-4 md:px-8 2xl:px-0">
-        <div className="relative mx-auto max-w-c-1390 px-7.5 pt-10 lg:px-15 lg:pt-15 xl:px-20 xl:pt-20">
-          <div className="absolute left-0 top-0 -z-1 h-2/3 w-full rounded-lg bg-gradient-to-t from-transparent to-[#dee7ff47] dark:bg-gradient-to-t dark:to-[#252A42]"></div>
-          <div className="absolute bottom-[-255px] left-0 -z-1 h-full w-full">
-            <Image
-              src="./images/shape/shape-dotted-light.svg"
-              alt="Dotted"
-              className="dark:hidden"
-              fill
-            />
-            <Image
-              src="./images/shape/shape-dotted-dark.svg"
-              alt="Dotted"
-              className="hidden dark:block"
-              fill
-            />
-          </div>
+    <section
+      id="support"
+      aria-labelledby="ticket-heading"
+      className="scroll-mt-24 px-3 pt-8 sm:px-4 sm:pt-10 md:px-8 2xl:px-0"
+    >
+      <div className="mx-auto grid max-w-c-1390 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-8">
+        <div className="min-w-0 rounded-2xl border border-stroke bg-white p-4 shadow-solid-8 dark:border-strokedark dark:bg-black sm:p-6 md:p-7.5 lg:p-10">
+          <h2
+            id="ticket-heading"
+            className="text-2xl font-semibold text-black dark:text-white sm:text-3xl"
+          >
+            Support request
+          </h2>
+          <p className="mb-6 mt-2 text-base">
+            Tell us what you need help with, including any relevant details and
+            troubleshooting steps.
+          </p>
 
-          <div className="flex flex-col-reverse flex-wrap gap-8 md:flex-row md:flex-nowrap md:justify-between xl:gap-20">
-            <motion.div
-              variants={{
-                hidden: {
-                  opacity: 0,
-                  y: -20,
-                },
+          <Inquiry kind="support">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="min-w-0">
+                <label htmlFor="support-name" className={labelClass}>
+                  Full name
+                </label>
+                <input
+                  id="support-name"
+                  name="fullName"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Full name"
+                  required
+                  maxLength={120}
+                  className={inputClass}
+                />
+              </div>
 
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                },
-              }}
-              initial="hidden"
-              whileInView="visible"
-              transition={{ duration: 1, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="animate_top w-full rounded-lg bg-white p-7.5 shadow-solid-8 dark:border dark:border-strokedark dark:bg-black md:w-3/5 lg:w-3/4 xl:p-15"
-            >
-              <h2 className="mb-15 text-3xl font-semibold text-black dark:text-white xl:text-sectiontitle2">
-                Support Ticket
-              </h2>
+              <div className="min-w-0">
+                <label htmlFor="support-email" className={labelClass}>
+                  Email address
+                </label>
+                <input
+                  id="support-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  required
+                  maxLength={254}
+                  className={inputClass}
+                />
+              </div>
 
-              <form
-                action="https://formbold.com/s/unique_form_id"
-                method="POST"
+              <div className="min-w-0">
+                <label htmlFor="support-subject" className={labelClass}>
+                  Subject
+                </label>
+                <input
+                  id="support-subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Brief description of the issue"
+                  required
+                  maxLength={200}
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="min-w-0">
+                <label htmlFor="support-phone" className={labelClass}>
+                  Phone number (optional)
+                </label>
+                <input
+                  id="support-phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="Phone number"
+                  maxLength={40}
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="min-w-0 sm:col-span-2">
+                <label htmlFor="support-message" className={labelClass}>
+                  Describe the issue
+                </label>
+                <textarea
+                  id="support-message"
+                  name="message"
+                  placeholder="What happened, and what have you tried so far?"
+                  rows={6}
+                  required
+                  maxLength={5000}
+                  className={inputClass + " resize-y"}
+                />
+              </div>
+            </div>
+
+            <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+              <input
+                name="consent"
+                type="checkbox"
+                required
+                className="mt-1 h-5 w-5 shrink-0 accent-primary"
+              />
+              <span>
+                I agree to the{" "}
+                <Link
+                  href="/policy/privacy"
+                  className="font-medium underline hover:text-primary"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                and consent to being contacted about this request.
+              </span>
+            </label>
+
+            <div className="mt-6">
+              <p
+                id="support-submission-status"
+                className="mb-4 text-sm leading-relaxed"
               >
-                <div className="mb-7.5 flex flex-col gap-7.5 lg:flex-row lg:justify-between lg:gap-14">
-                  <input
-                    type="text"
-                    placeholder="Full name"
-                    className="w-full border-b border-stroke bg-transparent pb-3.5 focus:border-waterloo focus:placeholder:text-black focus-visible:outline-none dark:border-strokedark dark:focus:border-manatee dark:focus:placeholder:text-white lg:w-1/2"
-                  />
-
-                  <input
-                    type="email"
-                    placeholder="Email address"
-                    className="w-full border-b border-stroke bg-transparent pb-3.5 focus:border-waterloo focus:placeholder:text-black focus-visible:outline-none dark:border-strokedark dark:focus:border-manatee dark:focus:placeholder:text-white lg:w-1/2"
-                  />
-                </div>
-
-                <div className="mb-12.5 flex flex-col gap-7.5 lg:flex-row lg:justify-between lg:gap-14">
-                  <input
-                    type="text"
-                    placeholder="Subject"
-                    className="w-full border-b border-stroke bg-transparent pb-3.5 focus:border-waterloo focus:placeholder:text-black focus-visible:outline-none dark:border-strokedark dark:focus:border-manatee dark:focus:placeholder:text-white lg:w-1/2"
-                  />
-
-                  <input
-                    type="text"
-                    placeholder="Phone number"
-                    className="w-full border-b border-stroke bg-transparent pb-3.5 focus:border-waterloo focus:placeholder:text-black focus-visible:outline-none dark:border-strokedark dark:focus:border-manatee dark:focus:placeholder:text-white lg:w-1/2"
-                  />
-                </div>
-
-                <div className="mb-11.5 flex">
-                  <textarea
-                    placeholder="Summary of Issue and Troubleshooting"
-                    rows={4}
-                    className="w-full border-b border-stroke bg-transparent focus:border-waterloo focus:placeholder:text-black focus-visible:outline-none dark:border-strokedark dark:focus:border-manatee dark:focus:placeholder:text-white"
-                  ></textarea>
-                </div>
-
-                <div className="flex flex-wrap gap-4 xl:justify-between ">
-                  <div className="mb-4 flex md:mb-0">
-                    <input
-                      id="default-checkbox"
-                      type="checkbox"
-                      className="peer sr-only"
-                    />
-                    <span className="border-gray-300 bg-gray-100 text-blue-600 dark:border-gray-600 dark:bg-gray-700 group mt-2 flex h-5 min-w-[20px] items-center justify-center rounded peer-checked:bg-primary">
-                      <svg
-                        className="opacity-0 peer-checked:group-[]:opacity-100"
-                        width="10"
-                        height="8"
-                        viewBox="0 0 10 8"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          clipRule="evenodd"
-                          d="M9.70704 0.792787C9.89451 0.980314 9.99983 1.23462 9.99983 1.49979C9.99983 1.76495 9.89451 2.01926 9.70704 2.20679L4.70704 7.20679C4.51951 7.39426 4.26521 7.49957 4.00004 7.49957C3.73488 7.49957 3.48057 7.39426 3.29304 7.20679L0.293041 4.20679C0.110883 4.01818 0.0100885 3.76558 0.0123669 3.50339C0.0146453 3.24119 0.119814 2.99038 0.305222 2.80497C0.490631 2.61956 0.741443 2.51439 1.00364 2.51211C1.26584 2.50983 1.51844 2.61063 1.70704 2.79279L4.00004 5.08579L8.29304 0.792787C8.48057 0.605316 8.73488 0.5 9.00004 0.5C9.26521 0.5 9.51951 0.605316 9.70704 0.792787Z"
-                          fill="white"
-                        />
-                      </svg>
-                    </span>
-                    <label
-                      htmlFor="default-checkbox"
-                      className="flex max-w-[425px] cursor-pointer select-none pl-5"
-                    >
-                      By clicking Checkbox, you agree to use our “Form” terms
-                      And consent cookie usage in browser.
-                    </label>
-                  </div>
-
-                  <button
-                    aria-label="send message"
-                    className="inline-flex items-center gap-2.5 rounded-full bg-black px-6 py-3 font-medium text-white duration-300 ease-in-out hover:bg-blackho dark:bg-btndark"
-                  >
-                    Send Message
-                    <svg
-                      className="fill-white"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M10.4767 6.16664L6.00668 1.69664L7.18501 0.518311L13.6667 6.99998L7.18501 13.4816L6.00668 12.3033L10.4767 7.83331H0.333344V6.16664H10.4767Z"
-                        fill=""
-                      />
-                    </svg>
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-
-            <motion.div
-              variants={{
-                hidden: {
-                  opacity: 0,
-                  y: -20,
-                },
-
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                },
-              }}
-              initial="hidden"
-              whileInView="visible"
-              transition={{ duration: 2, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="animate_top w-full md:w-2/5 md:p-7.5 lg:w-[26%] xl:pt-15"
-            >
-              <h2 className="mb-12.5 text-3xl font-semibold text-black dark:text-white xl:text-sectiontitle2">
-                Find us
-              </h2>
-
-              <div className="5 mb-7">
-                <h3 className="mb-4 text-metatitle3 font-medium text-black dark:text-white">
-                  Our Loaction
-                </h3>
-                <p>141 Traction Street #2014,</p>
-                <p>Greenville, S.C. 29611, USA</p>
-              </div>
-              <div className="5 mb-7">
-                <h3 className="mb-4 text-metatitle3 font-medium text-black dark:text-white">
-                  Email Address
-                </h3>
-                <p>
-                  <a href="mailto:infor@cyntax.org">support@cyntax.org</a>
-                </p>
-              </div>
-              <div>
-                <h4 className="mb-4 text-metatitle3 font-medium text-black dark:text-white">
-                  Phone Number
-                </h4>
-                <p>
-                  <a href="tel:18642561502">+1 (864) 256-1502</a>
-                </p>
-              </div>
-            </motion.div>
-          </div>
+                This form emails Cyntax. You can also{" "}
+                <a
+                  href="mailto:support@cyntax.org"
+                  className="font-medium underline hover:text-primary"
+                >
+                  email our support team
+                </a>{" "}
+                or sign in to Cyntax Cloud.
+              </p>
+              <button
+                type="submit"
+                aria-describedby="support-submission-status"
+                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center rounded-full bg-brand-gradient px-7.5 py-3 font-medium text-brandink disabled:opacity-60 sm:w-auto"
+              >
+                Send support request
+              </button>
+            </div>
+          </Inquiry>
         </div>
-      </section>
-      {/* <!-- ===== Contact End ===== --> */}
-    </>
-  );
-};
 
-export default Support;
+        <aside className="min-w-0 self-start rounded-2xl border border-stroke bg-white p-5 dark:border-strokedark dark:bg-blacksection sm:p-6 md:p-7.5">
+          <h2 className="text-2xl font-semibold text-black dark:text-white">
+            Contact support
+          </h2>
+
+          <div className="mt-6 space-y-6">
+            <div>
+              <h3 className={labelClass}>Email</h3>
+              <a
+                href="mailto:support@cyntax.org"
+                className="break-words hover:text-primary"
+              >
+                support@cyntax.org
+              </a>
+            </div>
+
+            <div className="border-t border-stroke pt-5 dark:border-strokedark">
+              <h3 className={labelClass}>Phone</h3>
+              <a href="tel:+18642561502" className="hover:text-primary">
+                +1 (864) 256-1502
+              </a>
+            </div>
+
+            <div className="border-t border-stroke pt-5 dark:border-strokedark">
+              <h3 className={labelClass}>Our location</h3>
+              <address className="not-italic">
+                141 Traction Street #2014
+                <br />
+                Greenville, SC 29611, USA
+              </address>
+            </div>
+
+            <div className="border-t border-stroke pt-5 dark:border-strokedark">
+              <h3 className={labelClass}>Client portal</h3>
+              <p className="mb-3 text-sm leading-relaxed">
+                Access your account and manage your Cyntax Cloud services.
+              </p>
+              <a
+                href="https://cyntax.cloud"
+                className="font-medium text-primary underline dark:text-brandice"
+              >
+                Visit Cyntax Cloud
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
